@@ -124,6 +124,13 @@ const webPageSchema = {
               </a>
             </li>
           ))}
+          {slug === "muzium-negara" && (
+            <li>
+              <a href={locale === "en" ? "/en/muzium-negara-gallery-a-stone-tools/" : "/muzium-negara-gallery-a-stone-tools/"}>
+                {locale === "en" ? "Gallery A: reading stone tools and findspots" : "Galeri A: membaca alat batu dan tempat penemuan"}
+              </a>
+            </li>
+          )}
         </ul>
       </section>
     )}
