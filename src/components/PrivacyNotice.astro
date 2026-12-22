@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: "en" | "ms";
+}
+
+const { locale } = Astro.props;
+const english = locale === "en";
+const title = english ? "Privacy and affiliate links" : "Privasi dan pautan afiliasi";
+const description = english
+  ? "How Little India KL uses Google Analytics and Viator affiliate links."
+  : "Cara Little India KL menggunakan Google Analytics dan pautan afiliasi Viator.";
+const hreflangAlternates = [
+  { hreflang: "ms", href: "https://littleindiakl.com/privasi/" },
+  { hreflang: "en", href: "https://littleindiakl.com/en/privacy/" },
+  { hreflang: "x-default", href: "https://littleindiakl.com/privasi/" },
+];
+const googlePrivacy = "https://policies.google.com/technologies/partner-sites";
+const viatorPrivacy = "https://www.viator.com/support/privacyPolicy";
+---
+
+<Base {title} {description} lang={locale} {hreflangAlternates}>
+  <main class="english-guide section-shell privacy-notice">
+    <nav aria-label={english ? "Page navigation" : "Navigasi halaman"}>
+      <a href={english ? "/en/" : "/"}>{english ? "Home" : "Utama"}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={english ? "/privasi/" : "/en/privacy/"} lang={english ? "ms" : "en"}>
+        {english ? "Bahasa Melayu" : "English"}
+      </a>
+    </nav>
+    <h1>{title}</h1>
+    {english ? (
+      <>
+        <h2>Google Analytics</h2>
+        <p>We use Google Analytics 4 to measure how visitors use this guide. Pages load a Google tag that sends information about visits to Google, such as page views and browser or device information. Google Analytics may use cookies to distinguish visits.</p>
+        <p><a href={googlePrivacy}>How Google handles data from sites using its services</a>.</p>
+        <h2>Viator affiliate links</h2>
+        <p>If you follow an affiliate link, you leave this guide and open Viator. The link includes identifiers that let Viator attribute eligible bookings to this site. Viator may use cookies for that attribution, and we may earn a commission if you book. Viator handles bookings and payment details under its own privacy statement.</p>
+        <p><a href={viatorPrivacy}>Viator's Privacy and Cookies Statement</a>.</p>
+        <h2>Maps and images</h2>
+        <p>Some pages load an embedded Google map or images hosted by third parties. Your browser sends requests to those services when it loads that content.</p>
+      </>
+    ) : (
+      <>
+        <h2>Google Analytics</h2>
+        <p>Kami menggunakan Google Analytics 4 untuk mengukur cara pelawat menggunakan panduan ini. Halaman memuatkan tag Google yang menghantar maklumat lawatan kepada Google, seperti paparan halaman serta maklumat pelayar atau peranti. Google Analytics mungkin menggunakan kuki untuk membezakan lawatan.</p>
+        <p><a href={googlePrivacy}>Cara Google mengendalikan data daripada laman yang menggunakan perkhidmatannya</a>.</p>
+        <h2>Pautan afiliasi Viator</h2>
+        <p>Jika anda mengikuti pautan afiliasi, anda akan meninggalkan panduan ini dan membuka laman Viator. Pautan itu mengandungi pengecam yang membolehkan Viator mengaitkan tempahan yang layak dengan laman ini. Viator mungkin menggunakan kuki untuk tujuan tersebut, dan kami mungkin menerima komisen jika anda membuat tempahan. Viator mengendalikan tempahan dan butiran pembayaran mengikut notis privasinya sendiri.</p>
+        <p><a href={viatorPrivacy}>Notis privasi dan kuki Viator</a>.</p>
+        <h2>Peta dan imej</h2>
+        <p>Sesetengah halaman memuatkan peta Google terbenam atau imej yang dihoskan oleh pihak ketiga. Pelayar anda menghantar permintaan kepada perkhidmatan tersebut apabila kandungan itu dimuatkan.</p>
+      </>
+    )}
+  </main>
+</Base>
+
+<style>
+  .privacy-notice {
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+</style>

@@ -5,6 +5,7 @@ const title = 'Little India Kuala Lumpur | Brickfields Hours & KL Sentral Guide'
 const description = 'Plan a Little India Brickfields walk in Kuala Lumpur: map-listed hours, directions from KL Sentral, Indian food, shopping, parking and practical visitor tips.';
 const maps = 'https://maps.app.goo.gl/epohc1mUcuyLbviaA';
 const image = 'https://upload.wikimedia.org/wikipedia/commons/1/10/Little_India%2C_Brickfields%2C_Kuala_Lumpur.jpg';
+const foodTour = 'https://www.viator.com/tours/Kuala-Lumpur/Amazing-Local-Food-Tour-in-Kuala-Lumpur/d335-103600P119?pid=P00339361&mcid=42383&medium=link&campaign=littleindiakl-kl-food-tour';
 const faq = [
   { q: 'Where is Little India in Kuala Lumpur?', a: 'Little India is in Brickfields, around Jalan Tun Sambanthan near KL Sentral. Use the linked Google Maps listing to choose your walking route and meeting point.' },
   { q: 'What are the opening hours?', a: 'Google Maps listed 10:30–21:30 every day when checked on 19 October 2026. Brickfields is a neighbourhood, so this listing is not a shared timetable for every restaurant, shop or place of worship. Check your intended stop directly.' },
@@ -49,9 +50,45 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntit
       <div class="guide-grid"><article><h3>Start with a meal</h3><p>Look for banana-leaf rice or thosai, and ask which dishes are available. If you have dietary needs, confirm ingredients with the restaurant before ordering.</p></article><article><h3>Browse at your own pace</h3><p>Explore fabrics, spices and sweets. Compare prices and ask about sizes, materials and payment methods. Stock and opening times vary.</p></article><article><h3>Leave time for a pause</h3><p>Stop for tea or a snack, then return toward your transport connection. Around 1.5–3 hours is a planning suggestion, rather than a required visit length.</p></article></div>
       <p>Ask before photographing people or entering a place of worship. Follow posted dress and access instructions. Festival dates and temporary street arrangements should be checked separately before a special trip.</p>
     </section>
+    <section class="food-tour" aria-labelledby="food-tour-title">
+      <h2 id="food-tour-title">Optional guided food tour</h2>
+      <p>This paid Kuala Lumpur food tour starts its itinerary in Little India Brickfields before continuing to Chinatown and Jalan Masjid India. It includes an English-speaking driver and an air-conditioned vehicle. Check Viator for food costs and pickup options.</p>
+      <p>The public streets are free to explore. For a visit at your own pace, follow our <a href="/en/brickfields-walking-route/">free Brickfields walking route</a>.</p>
+      <p class="affiliate-disclosure">Affiliate link: We may earn a commission if you book through this link. <a href="/en/privacy/">How affiliate links work</a>.</p>
+      <a class="food-tour-link" href={foodTour} rel="sponsored">Check tour availability on Viator</a>
+    </section>
     <section id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>{faq.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
 
     <TopicLinks locale="en" />
   </main>
-  <footer><div class="footer-top"><img src="/logo.svg" width="220" height="64" alt="Little India Brickfields" /><a href="/" lang="ms">Bahasa Melayu ↗</a></div><div class="footer-bottom"><p>Independent visitor guide. Public map facts checked 19 October 2026. Confirm individual businesses before visiting.</p><p><a href={maps} target="_blank" rel="noreferrer">Google Maps</a> · <a href="https://ebrochures.malaysia.travel/en/malaysia-travel-guide/kuala-lumpur/" target="_blank" rel="noreferrer">Tourism Malaysia city guide</a> · <a href="https://myrapid.com.my/journey-planner/" target="_blank" rel="noreferrer">Rapid KL</a></p></div></footer>
+  <footer><div class="footer-top"><img src="/logo.svg" width="220" height="64" alt="Little India Brickfields" /><a href="/" lang="ms">Bahasa Melayu ↗</a></div><div class="footer-bottom"><p>Independent visitor guide. Public map facts checked 19 October 2026. Confirm individual businesses before visiting.</p><p><a href={maps} target="_blank" rel="noreferrer">Google Maps</a> · <a href="https://ebrochures.malaysia.travel/en/malaysia-travel-guide/kuala-lumpur/" target="_blank" rel="noreferrer">Tourism Malaysia city guide</a> · <a href="https://myrapid.com.my/journey-planner/" target="_blank" rel="noreferrer">Rapid KL</a> · <a href="/en/privacy/">Privacy</a></p></div></footer>
 </Base>
+
+<style>
+  .english-guide .food-tour {
+    background: #f0d99b;
+    border-inline-start: 4px solid var(--teal);
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+  .food-tour h2 { margin-top: 0; }
+  .affiliate-disclosure { font-size: 0.9rem; }
+  .english-guide .food-tour-link {
+    align-items: center;
+    background: var(--ink);
+    color: var(--cream);
+    display: inline-flex;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    text-align: center;
+    text-decoration: none;
+  }
+  .food-tour-link:hover { text-decoration: underline; }
+  .food-tour a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .food-tour-link { width: 100%; }
+  }
+</style>
