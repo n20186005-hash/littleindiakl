@@ -13,6 +13,12 @@ const faq = [
   { q: 'How do I get there from KL Sentral?', a: 'Plan a walking route from your KL Sentral exit to your chosen stop on Jalan Tun Sambanthan. Use marked crossings and check the map before leaving; walking time depends on your exit and destination.' },
   { q: 'What can I eat and buy?', a: 'Look for banana-leaf rice, thosai, vadai, tea and Indian sweets, then browse fabrics, spices and local goods. Menus, stock and payment methods vary by shop, so ask before ordering or buying.' },
   { q: 'How long should I allow?', a: 'As a planning suggestion, allow around 1.5–3 hours for a walk and meal. Add time for shopping, heat or rain breaks, and visits to individual places of worship.' },
+  { q: "Can I explore Brickfields between trains?", a: "Choose one block on Jalan Tun Sambanthan and allow time to get back through the station. Leave the temple detour for a longer stop." },
+  { q: "What can I do if it starts raining?", a: "Use NU Sentral for a meal or a break, then return to the street after the rain eases. Keep crossings and slippery kerbs in mind when you go back out." },
+  { q: "Can I visit the Buddhist temple during a service?", a: "Check with the temple desk. If worship is in progress, stay in the public areas indicated by staff and keep voices low." },
+  { q: "How do I order if I avoid meat or have an allergy?", a: "Ask separately about the rice, side dishes, gravies and shared utensils. For an allergy, show the ingredient in writing and choose another meal if the kitchen cannot confirm." },
+  { q: "Can I do the walk with a wheelchair or rolling suitcase?", a: "Check the station exit and lift route before leaving. For the street, plan one named stop and a return route, and ask the venue about step-free entry." },
+  { q: "What do I pay for if I book the food tour?", a: "You pay for an optional guided outing through several neighbourhoods. Check the booking option for the price, food costs and pickup terms. Walking around Little India on your own is free." },
 ];
 const schema = { '@context':'https://schema.org', '@type':'TouristAttraction', name:'Little India Brickfields', alternateName:'Little India Kuala Lumpur', description, url:'https://littleindiakl.com/en/', hasMap:maps, image, address:{'@type':'PostalAddress',streetAddress:'239, 237, Jalan Tun Sambanthan, Brickfields',postalCode:'50470',addressLocality:'Kuala Lumpur',addressRegion:'Wilayah Persekutuan Kuala Lumpur',addressCountry:'MY'} };
 const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntity:faq.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) };
@@ -32,6 +38,19 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntit
       <p class="hero-intro">Explore Brickfields around Jalan Tun Sambanthan: a neighbourhood of colourful shopfronts, Indian food and shopping near KL Sentral. Start with your route, check the shops you want to visit, then leave time for a meal and a walk.</p>
       <p><a href="#hours">Opening hours</a> · <a href="#directions">From KL Sentral</a> · <a href="#food">What to eat and buy</a></p>
       <figure><img src={image} alt="Colourful arches and shops along Jalan Tun Sambanthan in Little India Brickfields" fetchpriority="high" /><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Little_India,_Brickfields,_Kuala_Lumpur.jpg" target="_blank" rel="noreferrer">Yun Huang Yong, CC BY 2.0</a>.</figcaption></figure>
+    </section>
+    <section id="brickfields-plan" aria-labelledby="brickfields-plan-title">
+      <h2 id="brickfields-plan-title">What to do in Brickfields on a half-day visit</h2>
+      <p>Brickfields is an easy stop for a first visit to Kuala Lumpur if you want to combine a meal and a neighbourhood walk near a rail hub. Tamil food and textile shops line the main street, while Jalan Berhala offers a quieter stop at a place of worship.</p>
+      <h3>1. Start at the colourful arches on Jalan Tun Sambanthan</h3>
+      <p>From KL Sentral, follow the signs for NU Sentral and check the street exit toward Jalan Tun Sambanthan before leaving. Set the Little India arches as your first map pin and use marked crossings. From the arches, browse one side of the street before crossing for lunch or shopping. <a href="/en/kl-sentral-walk/">See the KL Sentral walking guide</a>.</p>
+      <h3>2. Sit down for banana-leaf rice</h3>
+      <p>For lunch, ask what comes with the banana-leaf rice set and how fish, meat or drinks are charged before adding them. If you have less time, order thosai and tea. For a fabric purchase, ask whether the price includes stitching and when it can be collected. <a href="/en/banana-leaf-rice/">Read the ordering guide</a>.</p>
+      <h3>3. Add Buddhist Maha Vihara if visitors are welcome</h3>
+      <p>Pin Buddhist Maha Vihara on Jalan Berhala before turning off the main street. Check the <a href="https://buddhistmahavihara.org/visit">temple’s visiting information</a> for activities, wear clothing that covers shoulders and knees, and follow posted guidance on shoes and photos. Allow worshippers to pass freely. Return to KL Sentral along the main street.</p>
+      <h3>Choose a route for the time you have</h3>
+      <p>For about 90 minutes, use KL Sentral → Little India arches → meal → KL Sentral. With two to three hours, include Jalan Berhala or spend longer browsing textiles. For a museum add-on, return to KL Sentral and follow the connection toward MRT Muzium Negara. The museum sets separate admission and hours. <a href="https://www.muziumnegara.gov.my/en/ticket">Check official museum hours and fees</a>.</p>
+      <p>Pick lunchtime if eating is your priority. Late afternoon can suit a slower street walk, with NU Sentral as a rain break. If you have luggage or need a step-free entrance, choose one named venue and confirm access before adding a side street. <a href="/en/brickfields-walking-route/">Open the free self-guided route</a>.</p>
     </section>
     <section id="hours" class="quick-guide" aria-labelledby="hours-title">
       <h2 id="hours-title">Opening hours and visitor essentials</h2>
@@ -55,7 +74,7 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntit
       <p>This paid Kuala Lumpur food tour starts its itinerary in Little India Brickfields before continuing to Chinatown and Jalan Masjid India. It includes an English-speaking driver and an air-conditioned vehicle. Check Viator for food costs and pickup options.</p>
       <p>The public streets are free to explore. For a visit at your own pace, follow our <a href="/en/brickfields-walking-route/">free Brickfields walking route</a>.</p>
       <p class="affiliate-disclosure">Affiliate link: We may earn a commission if you book through this link. <a href="/en/privacy/">How affiliate links work</a>.</p>
-      <a class="food-tour-link" href={foodTour} rel="sponsored">Check tour availability on Viator</a>
+      <a class="food-tour-link" href={foodTour} rel="sponsored">Check dates and book on Viator</a>
     </section>
     <section id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>{faq.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
 
@@ -78,7 +97,12 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntit
     color: var(--cream);
     display: inline-flex;
     justify-content: center;
-    min-height: 48px;
+    box-sizing: border-box;
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    min-height: 64px;
+    min-width: min(100%, 280px);
     padding: 0.65rem 1rem;
     text-align: center;
     text-decoration: none;
@@ -89,6 +113,6 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage',mainEntit
     outline-offset: 3px;
   }
   @media (max-width: 700px) {
-    .food-tour-link { width: 100%; }
+    .english-guide .food-tour-link { width: 100%; }
   }
 </style>

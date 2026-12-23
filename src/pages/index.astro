@@ -51,6 +51,11 @@ const faq = [
     question: "Bilakah musim perayaan di Brickfields?",
     answer: "Menjelang Deepavali, biasanya antara Oktober dan November, Jalan Tun Sambanthan dihiasi lampu dan bazar bermusim yang menjual manisan, bunga dan pakaian. Tarikh sebenar berubah setiap tahun, jadi semak kalendar perayaan sebelum merancang lawatan.",
   },
+  { question: "Bolehkah singgah sementara menunggu tren?", answer: "Pilih satu blok di Jalan Tun Sambanthan dan peruntukkan masa untuk kembali ke stesen. Simpan lencongan ke kuil untuk lawatan yang lebih panjang." },
+  { question: "Di mana boleh berteduh jika hujan?", answer: "Singgah makan atau berehat di NU Sentral. Sambung berjalan selepas hujan reda dan berhati-hati di lintasan serta tepi kaki lima yang licin." },
+  { question: "Bolehkah masuk ke kuil ketika upacara berlangsung?", answer: "Tanya petugas terlebih dahulu. Jika ada upacara, berada di ruang yang dibenarkan dan bercakap perlahan." },
+  { question: "Bagaimana hendak memilih hidangan vegetarian atau mengelakkan alergen?", answer: "Tanya berasingan tentang nasi, lauk, kuah dan perkakas yang dikongsi. Jika ada alahan, tunjuk nama bahan secara bertulis dan pilih hidangan lain jika dapur tidak dapat membuat pengesahan." },
+  { question: "Bagaimana merancang lawatan dengan kerusi roda atau beg beroda?", answer: "Semak pintu keluar dan laluan lif di stesen. Pilih satu premis sebagai tujuan, rancang laluan balik dan tanya sama ada pintu masuknya bebas anak tangga." },
 ];
 
 const attractionSchema = {
@@ -195,6 +200,19 @@ const visitorInfo = [
       </div>
     </section>
 
+    <section id="pelan-brickfields" class="quick-guide section-shell" aria-labelledby="pelan-brickfields-title">
+      <h2 id="pelan-brickfields-title">Apa yang boleh dibuat dalam lawatan separuh hari di Brickfields?</h2>
+      <p>Brickfields sesuai untuk singgahan pertama di Kuala Lumpur jika anda mahu makan dan berjalan-jalan dekat dengan hab rel. Jalan utama mempunyai kedai makanan Tamil dan tekstil. Di Jalan Berhala pula, anda boleh singgah di rumah ibadat jika dibuka kepada pelawat.</p>
+      <h3>1. Mula di gerbang berwarna-warni di Jalan Tun Sambanthan</h3>
+      <p>Dari KL Sentral, ikut papan tanda ke NU Sentral dan semak pintu keluar ke arah Jalan Tun Sambanthan sebelum keluar. Tetapkan gerbang Little India sebagai pin pertama dan gunakan lintasan bertanda. Tinjau kedai di satu sisi jalan sebelum menyeberang untuk makan atau membeli-belah. <a href="/kl-sentral-walk/">Lihat panduan berjalan kaki dari KL Sentral</a>.</p>
+      <h3>2. Berhenti untuk nasi daun pisang</h3>
+      <p>Semasa makan tengah hari, tanya apa yang termasuk dalam set nasi daun pisang dan harga tambahan bagi ikan, daging atau minuman. Jika masa terhad, pesan tosai dan teh. Jika membeli kain, semak sama ada harga termasuk upah jahit dan bila tempahan boleh diambil. <a href="/banana-leaf-rice/">Lihat panduan memesan nasi daun pisang</a>.</p>
+      <h3>3. Singgah di Buddhist Maha Vihara jika lawatan dibenarkan</h3>
+      <p>Tetapkan pin Buddhist Maha Vihara di Jalan Berhala sebelum meninggalkan jalan utama. Semak <a href="https://buddhistmahavihara.org/visit">maklumat lawatan kuil</a>, pakai pakaian yang menutup bahu dan lutut serta ikut arahan tentang kasut dan fotografi. Beri laluan kepada orang yang sedang beribadat. Kembali ke KL Sentral melalui jalan utama.</p>
+      <h3>Pilih laluan mengikut masa yang ada</h3>
+      <p>Untuk kira-kira 90 minit, ikut laluan KL Sentral → gerbang Little India → makan → KL Sentral. Jika ada dua hingga tiga jam, tambah Jalan Berhala atau luangkan lebih masa di kedai kain. Untuk ke Muzium Negara, kembali ke KL Sentral dan ikut sambungan ke arah MRT Muzium Negara. Muzium menetapkan waktu dan bayaran masuk sendiri. <a href="https://www.muziumnegara.gov.my/ms/tiket">Semak waktu dan bayaran rasmi muzium</a>.</p>
+      <p>Datang waktu tengah hari jika tumpuan anda ialah makan. Lewat petang sesuai untuk berjalan santai, dengan NU Sentral sebagai tempat berteduh jika hujan. Jika membawa bagasi atau memerlukan akses tanpa anak tangga, pilih satu premis dan sahkan akses dahulu. <a href="/brickfields-walking-route/">Buka laluan berjalan kaki percuma</a>.</p>
+    </section>
     <section id="waktu" class="visit section-shell" aria-labelledby="visit-title">
       <div class="section-number"><span>03</span><i></i><p>WAKTU BUKA</p></div>
       <div class="visit-heading"><p class="kicker">MAKLUMAT PELAWAT</p><h2 id="visit-title">Bila untuk datang,<br />dan apa yang perlu tahu.</h2></div>
@@ -233,7 +251,7 @@ const visitorInfo = [
       <div class="section-number"><span>05</span><i></i><p>SOALAN LAZIM</p></div>
       <div class="faq-title"><p class="kicker">SEBELUM ANDA PERGI</p><h2 id="faq-title">Sedikit jelas,<br />lebih banyak rasa.</h2></div>
       <div class="faq-list">
-        {faq.map((item, index) => <details><summary><span>0{index + 1}</span>{item.question}<b>+</b></summary><p>{item.answer}</p></details>)}
+        {faq.map((item, index) => <details><summary><span>{String(index + 1).padStart(2, "0")}</span>{item.question}<b>+</b></summary><p>{item.answer}</p></details>)}
       </div>
       <p class="info-disclaimer">Maklumat rating dan masa rujukan bersumber daripada Google Maps dan boleh berubah. Sila semak status terkini sebelum berkunjung, terutama bagi kedai dan tempat ibadat.</p>
     </section>
