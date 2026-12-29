@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import BrickfieldsRouteMap from "./BrickfieldsRouteMap.astro";
 import { getTopic, type Topic } from "../data/topics";
 
 interface Props {
@@ -12,6 +13,7 @@ const topic = getTopic(slug);
 if (!topic) return Astro.redirect("/404");
 
 const c = topic[locale];
+const isTravelMap = slug === "brickfields-travel-map";
 const site = Astro.site ?? new URL("https://littleindiakl.com");
 const homePath = locale === "en" ? "/en/" : "/";
 const topicPath = locale === "en" ? `/en/${slug}/` : `/${slug}/`;
@@ -93,11 +95,17 @@ const webPageSchema = {
 
     <h1>{c.h1}</h1>
     <p class="topic-intro">{c.intro}</p>
+    {isTravelMap && (
+      <>
+        <p class="route-language"><a href={locale === "en" ? "/brickfields-travel-map/" : "/en/brickfields-travel-map/"} lang={locale === "en" ? "ms" : "en"}>{locale === "en" ? "Bahasa Melayu" : "English"}</a></p>
+        <BrickfieldsRouteMap {locale} />
+      </>
+    )}
 
     {c.sections.map((s) => (
       <section class="topic-section">
         <h2 id={s.id}>{s.title}</h2>
-        <div class="topic-prose" set:html={s.body} />
+        <div class:list={["topic-prose", { "map-route-prose": isTravelMap }]} set:html={s.body} />
       </section>
     ))}
 
@@ -205,6 +213,9 @@ const webPageSchema = {
   }
   .topic-prose :global(li) { margin-bottom: 0.5rem; }
   .topic-prose :global(strong) { color: var(--ink); }
+  .route-language a, .map-route-prose :global(a) { text-decoration: underline; text-underline-offset: .2em; }
+  .map-route-prose :global(ol) { color: #2c4a4d; font-size: .92rem; line-height: 1.85; list-style: decimal; max-width: 46rem; padding-left: 1.35rem; }
+  .topic-page:has(.route-language) h2[id] { scroll-margin-top: 6rem; }
   .topic-faq { margin-bottom: 3rem; }
   .topic-faq h2 {
     font-size: clamp(1.6rem, 3vw, 2.4rem);

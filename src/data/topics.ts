@@ -3,6 +3,8 @@
 // Content is intentionally generic-by-type (no fabricated shop names, prices
 // or exact times); readers are told to verify on-site or via official maps.
 
+import { TRAVEL_MAP_TOPIC } from "./brickfields-travel-map";
+
 export interface TopicSection {
   id: string;
   title: string;
@@ -34,6 +36,7 @@ export interface Topic {
 }
 
 export const TOPICS: Topic[] = [
+  TRAVEL_MAP_TOPIC,
   {
     slug: "opening-hours",
     group: "visit",
@@ -3912,7 +3915,7 @@ export const TOPICS: Topic[] = [
   {
     slug: "brickfields-walking-route",
     group: "itinerary",
-    related: ["brickfields-heritage-walk", "half-day-itinerary", "free-things-to-do"],
+    related: ["brickfields-heritage-walk", "half-day-itinerary", "free-things-to-do", "brickfields-travel-map"],
     ms: {
       title: "Laluan Berjalan Brickfields | Panduan Peta Sendiri",
       description:
