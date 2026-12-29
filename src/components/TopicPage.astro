@@ -69,7 +69,7 @@ const webPageSchema = {
 };
 ---
 
-<Base title={c.title} description={c.description} lang={locale} hreflangAlternates={alternates}>
+<Base title={c.title} description={c.description} lang={locale} hreflangAlternates={alternates} analytics={!isTravelMap}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
